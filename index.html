@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Question ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #fff6f0, #f9e5e5, #fceee8);
+    font-family: 'DM Sans', sans-serif;
+    overflow: hidden;
+    color: #553b42;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #e9a6ad;
+    opacity: .45;
+    animation: float 8s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.card {
+    width: min(90%, 440px);
+    padding: 45px 28px;
+    background: rgba(255,255,255,.83);
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 28px;
+    box-shadow: 0 20px 65px rgba(130,75,85,.12);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    animation: appear .8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.emoji {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: #844d5b;
+    margin-bottom: 17px;
+}
+
+p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #806d70;
+    margin-bottom: 25px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 25px;
+    min-height: 55px;
+    position: relative;
+}
+
+button {
+    border: none;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.yes {
+    background: #b96f80;
+    color: white;
+    box-shadow: 0 5px 15px #b96f8040;
+}
+
+.yes:hover {
+    transform: scale(1.08);
+    background: #a85b70;
+}
+
+.no {
+    background: #f0e5e6;
+    color: #806d70;
+    position: relative;
+}
+
+.no.moving {
+    position: fixed;
+    z-index: 10;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.letter {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #80515e;
+    margin: 20px 0;
+}
+
+.whatsapp {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 15px 25px;
+    background: #b96f80;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.whatsapp:hover {
+    transform: scale(1.05);
+    background: #a85b70;
+}
+
+.footer {
+    font-size: 11px;
+    color: #b49a9f;
+    margin-top: 30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card" id="welcome">
+
+    <div class="emoji">💌</div>
+
+    <h1>Hey, You!</h1>
+
+    <p>
+        Ada sesuatu yang sudah lama ingin aku sampaikan.
+        <br>
+        Tapi sebelum itu, aku punya sedikit pertanyaan untukmu.
+        <br><br>
+        Are you ready?
+    </p>
+
+    <button class="yes" onclick="showQuestion()">
+        Open my little surprise ❤️
+    </button>
+
+    <div class="footer">A little something, made just for you.</div>
+</div>
+
+
+<div class="card hidden" id="question">
+
+    <div class="emoji">🥺</div>
+
+    <h1>Will You Be Mine?</h1>
+
+    <p>
+        Dari sekian banyak orang yang bisa aku temui,
+        entah bagaimana aku justru ingin mengenalmu lebih jauh.
+        <br><br>
+        So, I have one question...
+        <br>
+        Would you like to be my special someone?
+    </p>
+
+    <div class="buttons">
+        <button class="yes" onclick="showFinal()">
+            IYAAA ❤️
+        </button>
+
+        <button class="no" id="noButton">
+            TIDAK 🙈
+        </button>
+    </div>
+
+    <div class="footer">Choose wisely... hehe.</div>
+</div>
+
+
+<div class="card hidden" id="final">
+
+    <div class="emoji">💗</div>
+
+    <h1>One More Thing...</h1>
+
+    <div class="letter">
+        "I don't know what the future holds,
+        but I know I'd love to discover it with you."
+    </div>
+
+    <p>
+        Terima kasih sudah menjadi bagian dari hari-hariku.
+        Aku nggak menjanjikan semuanya akan selalu sempurna,
+        tapi aku ingin belajar, tumbuh, dan menjalani banyak
+        cerita bersamamu.
+        <br><br>
+        Here's to us. ❤️
+    </p>
+
+    <a class="whatsapp" id="waButton" href="#">
+        Send me your answer 💌
+    </a>
+
+    <div class="footer">Made with love, just for you.</div>
+
+</div>
+
+
+<script>
+
+// GANTI DENGAN NOMOR WHATSAPP KAMU
+// Format: 628xxxxxxxxxx (tanpa + atau spasi)
+
+const myNumber = "628981565806";
+
+const message = "iyaa sayang, here iam";
+
+function showQuestion() {
+    document.getElementById("welcome").classList.add("hidden");
+    document.getElementById("question").classList.remove("hidden");
+}
+
+function showFinal() {
+    document.getElementById("question").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+
+    document.getElementById("waButton").href =
+        "https://wa.me/" + myNumber +
+        "?text=" + encodeURIComponent(message);
+}
+
+// Tombol TIDAK yang suka kabur
+
+const noButton = document.getElementById("noButton");
+
+function moveButton() {
+
+    noButton.classList.add("moving");
+
+    const padding = 15;
+    const maxX = window.innerWidth - noButton.offsetWidth - padding;
+    const maxY = window.innerHeight - noButton.offsetHeight - padding;
+
+    const x = padding + Math.random() * (maxX - padding);
+    const y = padding + Math.random() * (maxY - padding);
+
+    noButton.style.left = x + "px";
+    noButton.style.top = y + "px";
+}
+
+// Desktop: tombol kabur saat didekati
+noButton.addEventListener("mouseenter", moveButton);
+
+// HP: tombol kabur saat disentuh
+noButton.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveButton();
+});
+
+// Klik sebagai alternatif
+noButton.addEventListener("click", moveButton);
+
+// Floating hearts
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "♥";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (12 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 11000);
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
